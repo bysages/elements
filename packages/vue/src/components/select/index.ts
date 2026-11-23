@@ -1,9 +1,11 @@
-import { createListCollection, Select as ArkSelect } from "@ark-ui/vue/select";
+import { useFieldContext } from "@ark-ui/vue/field";
+import { createListCollection, Select as ArkSelect, useSelectContext } from "@ark-ui/vue/select";
 import { injectComponentStyle } from "@bysages/core/styling";
 import {
   computed,
   defineComponent,
   h,
+  unref,
   type Component,
   type PropType,
   type SetupContext,
@@ -23,6 +25,43 @@ import type { NativeSelectOption } from "./native";
  * Content, List, Item, ItemText, ItemIndicator, ItemGroup, ItemGroupLabel. */
 
 const SelectPositioner = definePositioner("SSelectPositioner", ArkSelect.Positioner);
+
+/** Repeats the hidden form control because Ark's component appends a
+ * display separator to every option's accessible label. */
+const SelectHiddenSelect = defineComponent({
+  name: "SSelectHiddenSelect",
+  inheritAttrs: false,
+  setup(_, { attrs }) {
+    const select = unref(useSelectContext());
+    const field = useFieldContext();
+
+    return () => {
+      const collection = select.collection;
+      return h(
+        "select",
+        {
+          "aria-describedby": unref(field)?.ariaDescribedby,
+          ...select.getHiddenSelectProps(),
+          ...attrs,
+        } as never,
+        () => [
+          select.value.length === 0 ? h("option", { value: "" }) : null,
+          ...collection.items.map((item) =>
+            h(
+              "option",
+              {
+                key: item.value,
+                value: collection.getItemValue(item),
+                disabled: collection.getItemDisabled(item),
+              },
+              () => collection.stringifyItem(item) ?? "",
+            ),
+          ),
+        ],
+      );
+    };
+  },
+});
 
 const SelectRoot = defineComponent({
   name: "SSelectRoot",
@@ -49,7 +88,7 @@ const SelectRoot = defineComponent({
 
 type SelectFacadeValue = string | string[];
 
-type SelectParts = Omit<typeof ArkSelect, "Root"> & {
+type SelectParts = Omit<typeof ArkSelect, "Root" | "HiddenSelect"> & {
   Root: typeof ArkSelect.Root & typeof SelectRoot;
 };
 
@@ -152,13 +191,16 @@ const SelectFacade = defineComponent({
                   ),
             ),
           ),
-          h(ArkSelect.HiddenSelect),
+          h(SelectHiddenSelect),
         ],
       );
     };
   },
 });
 
+/** The complete select behind one model value: options become the vessel's
+ * rows, the label names the field when present, and single values reduce
+ * the wrapped single-value list back to a scalar. */
 /* Ark's namespace is frozen — spread copies the members as data
  * properties so Root can be the sized wrapper while the rest stay
  * Ark's own parts. */
@@ -166,10 +208,16 @@ export const Select = defineFamily(SelectFacade, {
   ...ArkSelect,
   Root: SelectRoot,
   Positioner: SelectPositioner,
-} as unknown as { Root: Component; Positioner: Component } & Record<
-  string,
-  Component
->) as typeof SelectFacade & Omit<SelectParts, "Positioner"> & { Positioner: Component };
+  HiddenSelect: SelectHiddenSelect,
+} as unknown as {
+  Root: Component;
+  Positioner: Component;
+  HiddenSelect: Component;
+} & Record<string, Component>) as typeof SelectFacade &
+  Omit<SelectParts, "Positioner" | "HiddenSelect"> & {
+    Positioner: Component;
+    HiddenSelect: Component;
+  };
 
 export { NativeSelect } from "./native";
 export type { NativeSelectOption } from "./native";

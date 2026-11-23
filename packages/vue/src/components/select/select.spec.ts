@@ -96,6 +96,49 @@ describe("select facade SSR", () => {
     container.remove();
   });
 
+  it("renders hidden options with a custom itemToString", async () => {
+    const collection = createListCollection({
+      items: [{ label: "React", value: "react" }],
+      itemToString: (item: { label: string }) => `React ${item.label}`,
+    });
+    const page = defineComponent({
+      render: () =>
+        h(Select.Root, { collection, defaultValue: ["react"], name: "framework" }, () => [
+          h(Select.Control, () => [h(Select.HiddenSelect)]),
+        ]),
+    });
+
+    const html = await renderToString(createSSRApp(page));
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+
+    expect(
+      [...container.querySelectorAll('select[name="framework"] option')].map((option) =>
+        option.textContent?.trim(),
+      ),
+    ).toEqual(["React React"]);
+    container.remove();
+  });
+  it("renders hidden options from item labels without separators", async () => {
+    const page = defineComponent({
+      render: () =>
+        h(Select, { options, modelValue: "vue", label: "Framework", name: "framework" }),
+    });
+
+    const html = await renderToString(createSSRApp(page));
+    const container = document.createElement("div");
+    container.innerHTML = html;
+    document.body.append(container);
+
+    const optionText = [...container.querySelectorAll('select[name="framework"] option')].map(
+      (option) => option.textContent?.trim(),
+    );
+
+    expect(optionText).toEqual(["React", "Vue"]);
+    expect(optionText.join("|")).not.toContain(">");
+    container.remove();
+  });
   it("passes ids.hiddenSelect to the hidden native select", async () => {
     const page = defineComponent({
       render: () =>
