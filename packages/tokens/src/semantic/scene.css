@@ -546,11 +546,6 @@
   --bs-color-text-disabled: oklch(0.82 0 0);
   --bs-color-border: oklch(0.933 0 0);
   --bs-color-border-strong: oklch(0.895 0 0);
-  /* The register pairs its blue one step deeper than the house lapis —
-     the borrowed brand's own working tone. */
-  --bs-color-primary: var(--bs-color-brand-700);
-  --bs-color-primary-hover: var(--bs-color-brand-800);
-  --bs-color-primary-active: var(--bs-color-brand-900);
   --bs-control-height-sm: 1.5rem;
   --bs-control-height-md: 2rem;
   --bs-control-height-lg: 2.5rem;
@@ -694,8 +689,11 @@
   --bs-color-border-strong: oklch(0.871 0.006 286);
   --bs-color-scrim: oklch(0 0 0 / 0.4);
   --bs-shadow-ink: oklch(0.25 0.005 286);
-  /* The solid action is the register's black block — zinc-900, not the
-     house warm gray. */
+}
+
+/* The register's black block is its unaccented default; an explicit
+   pigment must win over this borrowed monochrome. */
+[data-scene="new-york"]:not([data-accent]) {
   --bs-color-primary: oklch(0.21 0.006 286);
   --bs-color-primary-hover: oklch(0.255 0.006 286);
   --bs-color-primary-active: oklch(0.3 0.007 286);
@@ -716,6 +714,10 @@
   --bs-color-border: oklch(0.274 0.006 286);
   --bs-color-border-strong: oklch(0.37 0.013 286);
   --bs-color-scrim: oklch(0 0 0 / 0.5);
+}
+
+[data-scene="new-york"]:not([data-accent])[data-theme="dark"],
+[data-scene="new-york"]:not([data-accent]):not([data-theme]):where([data-theme="dark"] *) {
   /* Primary inverts to the zinc paper-white; its ink stays dark. */
   --bs-color-primary: oklch(0.985 0 0);
   --bs-color-primary-hover: oklch(0.92 0.004 286);
