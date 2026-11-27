@@ -120,7 +120,7 @@ export const tabsCss = /* css */ `
 }
 
 [data-scope="tabs"][data-part="list"][data-scrollable] {
-  overflow-x: auto;
+  overflow: auto hidden;
   scrollbar-width: thin;
 }
 
