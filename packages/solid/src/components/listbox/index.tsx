@@ -7,6 +7,7 @@ import { createMemo, For, splitProps } from "solid-js";
 import { defineFamily } from "../../internal/family";
 import { iconNode } from "../../internal/icon";
 import { useElementId } from "../../internal/id";
+import { useComponentMessages } from "../config-provider/use-component-messages";
 
 /** Ark's Listbox, dressed in the paper-and-ink system: quiet rows of ink
  * where the checked row alone takes the flat primary fill. The API is
@@ -44,6 +45,7 @@ export interface ListboxFacadeProps {
   value?: ListboxFacadeValue;
   defaultValue?: ListboxFacadeValue;
   options: ListboxOption[];
+  renderItem?: (item: ListboxOption) => import("solid-js").JSX.Element;
   multiple?: boolean;
   disabled?: boolean;
   label?: string;
@@ -54,6 +56,7 @@ export interface ListboxFacadeProps {
 
 function ListboxFacade(props: ListboxFacadeProps) {
   injectComponentStyle("listbox");
+  const messages = useComponentMessages();
   const collection = createMemo(() => createListCollection({ items: props.options }));
 
   return (
@@ -62,18 +65,19 @@ function ListboxFacade(props: ListboxFacadeProps) {
       collection={collection()}
       defaultValue={toListboxValue(props.defaultValue)}
       disabled={props.disabled}
-      aria-label={props.label}
       selectionMode={props.multiple ? "multiple" : "single"}
       {...(props.value === undefined ? {} : { value: toListboxValue(props.value) })}
       onValueChange={(details) =>
         props.onValueChange?.(props.multiple ? details.value : details.value.at(0))
       }
     >
+      {props.label && <ArkListbox.Label>{props.label}</ArkListbox.Label>}
       <ArkListbox.Content>
+        <ArkListbox.Empty>{messages().select.noResults}</ArkListbox.Empty>
         <For each={collection().items}>
           {(item) => (
             <ArkListbox.Item item={item}>
-              <ArkListbox.ItemText>{item.label}</ArkListbox.ItemText>
+              <ArkListbox.ItemText>{props.renderItem?.(item) ?? item.label}</ArkListbox.ItemText>
               <ArkListbox.ItemIndicator>
                 {iconNode("check", { width: "14", height: "14" })}
               </ArkListbox.ItemIndicator>

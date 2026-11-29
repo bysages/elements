@@ -6,10 +6,14 @@ export type SelectValue = string | string[];
 
 export interface SelectFacadeProps extends Omit<
   ArkSelectRootProps,
-  "value" | "defaultValue" | "onValueChange"
+  "value" | "defaultValue" | "onValueChange" | "collection"
 > {
   /** Portal the floating list after hydration; `true` uses body and a string uses a selector. */
   portal?: FloatingPortalTarget;
+  options: { label: string; value: string; disabled?: boolean }[];
+  /** Optional heading above a flat option list. */
+  groupLabel?: string;
+  renderItem?: import("svelte").Snippet<[SelectFacadeProps["options"][number]]>;
   /** Bind a scalar model for single select, or an array for multiple. */
   value?: SelectValue;
   /** The initial value when `value` is not bound. */

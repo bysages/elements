@@ -9,6 +9,7 @@ import {
   type Component,
   type PropType,
   type SetupContext,
+  type SlotsType,
 } from "vue";
 
 import { defineFamily } from "../../internal/family";
@@ -32,10 +33,11 @@ const SelectHiddenSelect = defineComponent({
   name: "SSelectHiddenSelect",
   inheritAttrs: false,
   setup(_, { attrs }) {
-    const select = unref(useSelectContext());
+    const context = useSelectContext();
     const field = useFieldContext();
 
     return () => {
+      const select = unref(context);
       const collection = select.collection;
       return h(
         "select",
@@ -124,10 +126,11 @@ const SelectFacade = defineComponent({
     size: { type: String as PropType<"sm" | "md" | "lg">, default: "md" },
     portal: { type: [Boolean, String] as PropType<FloatingPortalTarget>, default: false },
   },
+  slots: Object as SlotsType<{ item: { item: NativeSelectOption } }>,
   emits: {
     "update:modelValue": (_value: SelectFacadeValue) => true,
   },
-  setup(props, { attrs, emit }: SetupContext) {
+  setup(props, { attrs, emit, slots }: SetupContext) {
     injectComponentStyle("select");
     const collection = computed(() => createListCollection({ items: props.options }));
 
@@ -137,6 +140,7 @@ const SelectFacade = defineComponent({
         SelectRoot,
         {
           ...attrs,
+          size: props.size,
           autoComplete: props.autoComplete,
           collection: collectionValue,
           deselectable: props.deselectable,
@@ -172,7 +176,7 @@ const SelectFacade = defineComponent({
                     h(ArkSelect.ItemGroupLabel, () => props.groupLabel),
                     ...collectionValue.items.map((item) =>
                       h(ArkSelect.Item, { key: item.value, item }, () => [
-                        h(ArkSelect.ItemText, () => item.label),
+                        h(ArkSelect.ItemText, () => slots.item?.({ item }) ?? item.label),
                         h(ArkSelect.ItemIndicator, () =>
                           iconNode("check", { width: 14, height: 14 }),
                         ),
@@ -182,7 +186,7 @@ const SelectFacade = defineComponent({
                 : h(ArkSelect.List, () =>
                     collectionValue.items.map((item) =>
                       h(ArkSelect.Item, { key: item.value, item }, () => [
-                        h(ArkSelect.ItemText, () => item.label),
+                        h(ArkSelect.ItemText, () => slots.item?.({ item }) ?? item.label),
                         h(ArkSelect.ItemIndicator, () =>
                           iconNode("check", { width: 14, height: 14 }),
                         ),

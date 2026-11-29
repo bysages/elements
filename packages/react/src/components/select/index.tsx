@@ -47,6 +47,7 @@ export interface SelectFacadeProps {
   value?: SelectFacadeValue;
   defaultValue?: SelectFacadeValue;
   options: NativeSelectOption[];
+  renderItem?: (item: NativeSelectOption) => import("react").ReactNode;
   multiple?: boolean;
   deselectable?: boolean;
   /** Show the clear-value control when the machine allows it. */
@@ -74,6 +75,7 @@ function SelectFacade({
   value,
   defaultValue,
   options,
+  renderItem,
   multiple = false,
   deselectable = false,
   clearable = true,
@@ -135,7 +137,7 @@ function SelectFacade({
                 <ArkSelect.ItemGroupLabel>{groupLabel}</ArkSelect.ItemGroupLabel>
                 {collection.items.map((item) => (
                   <ArkSelect.Item key={item.value} item={item}>
-                    <ArkSelect.ItemText>{item.label}</ArkSelect.ItemText>
+                    <ArkSelect.ItemText>{renderItem?.(item) ?? item.label}</ArkSelect.ItemText>
                     <ArkSelect.ItemIndicator>
                       {iconNode("check", { width: 14, height: 14 })}
                     </ArkSelect.ItemIndicator>
@@ -146,7 +148,7 @@ function SelectFacade({
               <ArkSelect.List>
                 {collection.items.map((item) => (
                   <ArkSelect.Item key={item.value} item={item}>
-                    <ArkSelect.ItemText>{item.label}</ArkSelect.ItemText>
+                    <ArkSelect.ItemText>{renderItem?.(item) ?? item.label}</ArkSelect.ItemText>
                     <ArkSelect.ItemIndicator>
                       {iconNode("check", { width: 14, height: 14 })}
                     </ArkSelect.ItemIndicator>

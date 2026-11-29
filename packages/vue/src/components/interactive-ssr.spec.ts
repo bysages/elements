@@ -3,7 +3,10 @@ import { describe, expect, it } from "vite-plus/test";
 import { createSSRApp, defineComponent, h, type VNode } from "vue";
 import { renderToString } from "vue/server-renderer";
 
+import { AiAttachment } from "./ai-attachments";
+import { Combobox } from "./combobox";
 import { Dialog } from "./dialog";
+import { Listbox } from "./listbox";
 import { Select } from "./select";
 import { Tabs } from "./tabs";
 
@@ -12,7 +15,6 @@ async function renderSsr(vnode: () => VNode) {
   const app = createSSRApp(defineComponent({ render: vnode }));
   app.config.warnHandler = (message) => warnings.push(String(message));
   const html = await renderToString(app);
-  app.unmount();
 
   return { html, warnings };
 }
@@ -24,6 +26,43 @@ function expectSsrSafe(warnings: string[]) {
 }
 
 describe("interactive anatomy SSR", () => {
+  it("forwards compact sizes and keeps custom option content separate from labels", async () => {
+    const options = [{ label: "English", value: "en" }];
+    const { html } = await renderSsr(() =>
+      h("main", [
+        h(Tabs, { size: "sm", items: [] }),
+        h(Select, { size: "sm", options }),
+        h(Combobox, { size: "sm", options }),
+        h(
+          Listbox,
+          { size: "sm", label: "Language", options },
+          {
+            item: ({ item }: { item: (typeof options)[number] }) => h("strong", item.label),
+          },
+        ),
+      ]),
+    );
+    expect(html.match(/data-size="sm"/g)).toHaveLength(4);
+    expect(html).toContain("<strong>English</strong>");
+    expect(html.replace(/<!--.*?-->/g, "")).toContain('data-part="label">Language</span>');
+    expect(html).toContain('value="en">English</option>');
+  });
+
+  it("renders a Listbox empty state from shared copy", async () => {
+    const { html } = await renderSsr(() => h(Listbox, { options: [], label: "Languages" }));
+
+    expect(html.match(/No results found/g)).toHaveLength(1);
+    expect(html).toContain('data-part="empty"');
+  });
+
+  it("renders an attachment for reading without a remove action", async () => {
+    const { html } = await renderSsr(() =>
+      h(AiAttachment, { name: "notes.txt", removable: false }),
+    );
+    expect(html).toContain("notes.txt");
+    expect(html).not.toContain("<button");
+  });
+
   it("renders a closed Dialog.Root without a client boundary", async () => {
     const { html, warnings } = await renderSsr(() =>
       h(Dialog.Root, () => [

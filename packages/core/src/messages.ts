@@ -24,7 +24,7 @@ export type ComponentMessages = {
   banner: { dismiss: string };
   breadcrumb: { label: string };
   pagination: { previous: string; next: string };
-  select: { filter: string };
+  select: { filter: string; noResults: string };
   table: {
     empty: string;
     selectRow: string;
@@ -76,7 +76,7 @@ const ENGLISH_MESSAGES: ComponentMessages = {
   banner: { dismiss: "Dismiss" },
   breadcrumb: { label: "Breadcrumb" },
   pagination: { previous: "Previous page", next: "Next page" },
-  select: { filter: "Filter options" },
+  select: { filter: "Filter options", noResults: "No results found" },
   table: {
     empty: "No rows",
     selectRow: "Select row",
@@ -136,7 +136,7 @@ const CHINESE_MESSAGES: ComponentMessages = {
   banner: { dismiss: "关闭" },
   breadcrumb: { label: "面包屑" },
   pagination: { previous: "上一页", next: "下一页" },
-  select: { filter: "筛选选项" },
+  select: { filter: "筛选选项", noResults: "未找到结果" },
   table: {
     empty: "暂无数据",
     selectRow: "选择行",

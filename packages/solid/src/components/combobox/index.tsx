@@ -8,6 +8,7 @@ import { defineFamily } from "../../internal/family";
 import { definePositioner, type FloatingPortalTarget } from "../../internal/floating";
 import { iconNode } from "../../internal/icon";
 import { useElementId } from "../../internal/id";
+import { useComponentMessages } from "../config-provider/use-component-messages";
 
 /** Ark's Combobox, dressed in the paper-and-ink system: the field carries
  * the control recipe and its matches dissolve open as a paper vessel, the
@@ -50,6 +51,7 @@ export interface ComboboxFacadeProps {
   value?: ComboboxFacadeValue;
   defaultValue?: ComboboxFacadeValue;
   options: ComboboxOption[];
+  renderItem?: (item: ComboboxOption) => import("solid-js").JSX.Element;
   multiple?: boolean;
   /** Show the clear-value control when the machine allows it. */
   clearable?: boolean;
@@ -65,6 +67,7 @@ export interface ComboboxFacadeProps {
 
 function ComboboxFacade(props: ComboboxFacadeProps) {
   injectComponentStyle("combobox");
+  const messages = useComponentMessages();
   const collection = createListCollection({ items: props.options });
 
   return (
@@ -103,12 +106,14 @@ function ComboboxFacade(props: ComboboxFacadeProps) {
       </ArkCombobox.Control>
       <ComboboxPositioner portal={props.portal ?? false}>
         <ArkCombobox.Content>
-          <ArkCombobox.Empty>No results found</ArkCombobox.Empty>
+          <ArkCombobox.Empty>{messages().select.noResults}</ArkCombobox.Empty>
           <ArkCombobox.List>
             <For each={collection.items}>
               {(item) => (
                 <ArkCombobox.Item item={item}>
-                  <ArkCombobox.ItemText>{item.label}</ArkCombobox.ItemText>
+                  <ArkCombobox.ItemText>
+                    {props.renderItem?.(item) ?? item.label}
+                  </ArkCombobox.ItemText>
                   <ArkCombobox.ItemIndicator>
                     {iconNode("check", { width: "14", height: "14" })}
                   </ArkCombobox.ItemIndicator>

@@ -45,6 +45,7 @@ export interface SelectFacadeProps {
   value?: SelectFacadeValue;
   defaultValue?: SelectFacadeValue;
   options: NativeSelectOption[];
+  renderItem?: (item: NativeSelectOption) => import("solid-js").JSX.Element;
   multiple?: boolean;
   deselectable?: boolean;
   /** Show the clear-value control when the machine allows it. */
@@ -115,7 +116,9 @@ function SelectFacade(props: SelectFacadeProps) {
                 <For each={collection.items}>
                   {(item) => (
                     <ArkSelect.Item item={item}>
-                      <ArkSelect.ItemText>{item.label}</ArkSelect.ItemText>
+                      <ArkSelect.ItemText>
+                        {props.renderItem?.(item) ?? item.label}
+                      </ArkSelect.ItemText>
                       <ArkSelect.ItemIndicator>
                         {iconNode("check", { width: "14", height: "14" })}
                       </ArkSelect.ItemIndicator>
@@ -130,7 +133,9 @@ function SelectFacade(props: SelectFacadeProps) {
               <For each={collection.items}>
                 {(item) => (
                   <ArkSelect.Item item={item}>
-                    <ArkSelect.ItemText>{item.label}</ArkSelect.ItemText>
+                    <ArkSelect.ItemText>
+                      {props.renderItem?.(item) ?? item.label}
+                    </ArkSelect.ItemText>
                     <ArkSelect.ItemIndicator>
                       {iconNode("check", { width: "14", height: "14" })}
                     </ArkSelect.ItemIndicator>

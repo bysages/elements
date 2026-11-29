@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 
 import { iconNode } from "../../internal/icon";
 import { useElementId } from "../../internal/id";
+import { useComponentMessages } from "../../internal/messages";
 
 /** Ark's Listbox, dressed in the paper-and-ink system: quiet rows of ink
  * where the checked row alone takes the flat primary fill. The API is
@@ -35,6 +36,7 @@ type ListboxFacadeProps = {
   value?: ListboxFacadeValue;
   defaultValue?: ListboxFacadeValue;
   options: ListboxOption[];
+  renderItem?: (item: ListboxOption) => import("react").ReactNode;
   multiple?: boolean;
   disabled?: boolean;
   label?: string;
@@ -64,6 +66,7 @@ function ListboxFacade(props: ListboxFacadeProps) {
     style,
     onValueChange,
   } = props;
+  const messages = useComponentMessages();
   const collection = createListCollection({ items: options });
 
   return (
@@ -82,9 +85,10 @@ function ListboxFacade(props: ListboxFacadeProps) {
     >
       {label ? <ArkListbox.Label>{label}</ArkListbox.Label> : null}
       <ArkListbox.Content>
+        <ArkListbox.Empty>{messages.select.noResults}</ArkListbox.Empty>
         {collection.items.map((item) => (
           <ArkListbox.Item key={item.value} item={item}>
-            <ArkListbox.ItemText>{item.label}</ArkListbox.ItemText>
+            <ArkListbox.ItemText>{props.renderItem?.(item) ?? item.label}</ArkListbox.ItemText>
             <ArkListbox.ItemIndicator>
               {iconNode("check", { width: 14, height: 14 })}
             </ArkListbox.ItemIndicator>

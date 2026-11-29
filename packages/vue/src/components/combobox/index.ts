@@ -8,12 +8,14 @@ import {
   type Component,
   type PropType,
   type SetupContext,
+  type SlotsType,
 } from "vue";
 
 import { defineFamily } from "../../internal/family";
 import { definePositioner, type FloatingPortalTarget } from "../../internal/floating";
 import { iconNode } from "../../internal/icon";
 import { useElementId } from "../../internal/id";
+import { useComponentMessages } from "../../internal/messages";
 import { withPresenceEnter, withPresenceRoot } from "../../internal/presence";
 
 /** Combobox, dressed in the paper-and-ink system: the field carries
@@ -80,10 +82,12 @@ const ComboboxFacade = defineComponent({
     size: { type: String as PropType<"sm" | "md" | "lg">, default: "md" },
     portal: { type: [Boolean, String] as PropType<FloatingPortalTarget>, default: false },
   },
+  slots: Object as SlotsType<{ item: { item: ComboboxOption } }>,
   emits: {
     "update:modelValue": (_value: ComboboxFacadeValue) => true,
   },
-  setup(props, { attrs, emit }: SetupContext) {
+  setup(props, { attrs, emit, slots }: SetupContext) {
+    const messages = useComponentMessages();
     const collection = computed(() => createListCollection({ items: props.options }));
 
     return () => {
@@ -93,6 +97,7 @@ const ComboboxFacade = defineComponent({
         ComboboxRoot,
         {
           ...attrs,
+          size: props.size,
           collection: collectionValue,
           defaultValue: toComboboxValue(props.defaultValue),
           disabled: props.disabled,
@@ -126,10 +131,10 @@ const ComboboxFacade = defineComponent({
           h(ComboboxPositioner, { portal: props.portal }, () =>
             h(ArkCombobox.Content, () =>
               h(ArkCombobox.List, () => [
-                h(ArkCombobox.Empty, () => "No results found"),
+                h(ArkCombobox.Empty, () => messages.value.select.noResults),
                 ...collectionValue.items.map((item: { label: string; value: string }) =>
                   h(ArkCombobox.Item, { key: item.value, item }, () => [
-                    h(ArkCombobox.ItemText, () => item.label),
+                    h(ArkCombobox.ItemText, () => slots.item?.({ item }) ?? item.label),
                     h(ArkCombobox.ItemIndicator, () =>
                       iconNode("check", { width: 14, height: 14 }),
                     ),

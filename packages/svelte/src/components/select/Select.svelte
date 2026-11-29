@@ -11,8 +11,10 @@ export type SelectOption = { label: string; value: string };
 
 let {
   options,
+  renderItem,
   multiple = false,
   label,
+  groupLabel,
   placeholder,
   disabled = false,
   invalid = false,
@@ -71,13 +73,26 @@ function handleValueChange(details: { value: string[] }) {
   <FloatingPortal {portal}>
     <ArkSelect.Positioner>
     <ArkSelect.Content>
-      <ArkSelect.Empty>No results found</ArkSelect.Empty>
-      {#each options as option (option.value)}
-        <ArkSelect.Item item={option}>
-          <ArkSelect.ItemText>{option.label}</ArkSelect.ItemText>
-          <ArkSelect.ItemIndicator><InternalIcon name="check" /></ArkSelect.ItemIndicator>
-        </ArkSelect.Item>
-      {/each}
+      {#if groupLabel}
+        <ArkSelect.ItemGroup>
+          <ArkSelect.ItemGroupLabel>{groupLabel}</ArkSelect.ItemGroupLabel>
+          {#each options as option (option.value)}
+            <ArkSelect.Item item={option}>
+              <ArkSelect.ItemText>{#if renderItem}{@render renderItem(option)}{:else}{option.label}{/if}</ArkSelect.ItemText>
+              <ArkSelect.ItemIndicator><InternalIcon name="check" /></ArkSelect.ItemIndicator>
+            </ArkSelect.Item>
+          {/each}
+        </ArkSelect.ItemGroup>
+      {:else}
+        <ArkSelect.List>
+          {#each options as option (option.value)}
+            <ArkSelect.Item item={option}>
+              <ArkSelect.ItemText>{#if renderItem}{@render renderItem(option)}{:else}{option.label}{/if}</ArkSelect.ItemText>
+              <ArkSelect.ItemIndicator><InternalIcon name="check" /></ArkSelect.ItemIndicator>
+            </ArkSelect.Item>
+          {/each}
+        </ArkSelect.List>
+      {/if}
     </ArkSelect.Content>
     </ArkSelect.Positioner>
   </FloatingPortal>

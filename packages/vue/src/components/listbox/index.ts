@@ -8,11 +8,13 @@ import {
   type Component,
   type PropType,
   type SetupContext,
+  type SlotsType,
 } from "vue";
 
 import { defineFamily } from "../../internal/family";
 import { iconNode } from "../../internal/icon";
 import { useElementId } from "../../internal/id";
+import { useComponentMessages } from "../../internal/messages";
 
 /** Listbox, dressed in the paper-and-ink system: quiet rows of ink
  * where the checked row alone takes the flat primary fill. The parts — Root, Label, Input, Content, Empty, Item, ItemText,
@@ -64,10 +66,12 @@ const ListboxFacade = defineComponent({
     label: { type: String, default: undefined },
     size: { type: String as PropType<"sm" | "md" | "lg">, default: "md" },
   },
+  slots: Object as SlotsType<{ item: { item: ListboxOption } }>,
   emits: {
     "update:modelValue": (_value: ListboxFacadeValue | undefined) => true,
   },
-  setup(props, { attrs, emit }: SetupContext) {
+  setup(props, { attrs, emit, slots }: SetupContext) {
+    const messages = useComponentMessages();
     const collection = computed(() => createListCollection({ items: props.options }));
 
     return () => {
@@ -77,24 +81,27 @@ const ListboxFacade = defineComponent({
         ListboxRoot,
         {
           ...attrs,
+          size: props.size,
           collection: collectionValue,
           defaultValue: toListboxValue(props.defaultValue),
           disabled: props.disabled,
-          label: props.label,
           selectionMode: props.multiple ? "multiple" : "single",
           ...(modelValue === undefined ? {} : { modelValue }),
           "onUpdate:modelValue": (value: string[]) =>
             emit("update:modelValue", props.multiple ? value : value.at(0)),
         } as never,
-        () =>
+        () => [
+          props.label ? h(ArkListbox.Label, () => props.label) : null,
+          h(ArkListbox.Empty, () => messages.value.select.noResults),
           h(ArkListbox.Content, () =>
             collectionValue.items.map((item: { label: string; value: string }) =>
               h(ArkListbox.Item, { key: item.value, item }, () => [
-                h(ArkListbox.ItemText, () => item.label),
+                h(ArkListbox.ItemText, () => slots.item?.({ item }) ?? item.label),
                 h(ArkListbox.ItemIndicator, () => iconNode("check", { width: 14, height: 14 })),
               ]),
             ),
           ),
+        ],
       );
     };
   },
