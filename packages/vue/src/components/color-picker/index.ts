@@ -97,6 +97,7 @@ const ColorPickerFacade = defineComponent({
         ColorPickerRoot,
         {
           ...attrs,
+          size: props.size,
           defaultValue:
             typeof props.defaultValue === "string"
               ? parseColor(props.defaultValue)

@@ -67,6 +67,7 @@ const ToggleGroupFacade = defineComponent({
         ToggleGroupRoot,
         {
           ...attrs,
+          size: props.size,
           "aria-label": props.label,
           disabled: props.disabled,
           multiple: props.multiple,

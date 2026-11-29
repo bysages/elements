@@ -149,6 +149,7 @@ const TreeViewFacade = defineComponent({
         TreeViewRoot,
         {
           ...attrs,
+          size: props.size,
           collection: collection.value,
           defaultExpandedValue: props.defaultExpandedValue ?? branchValues,
           ...(props.expandedValue === undefined ? {} : { expandedValue: props.expandedValue }),

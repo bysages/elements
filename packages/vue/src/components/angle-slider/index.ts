@@ -47,6 +47,7 @@ const AngleSliderFacade = defineComponent({
         AngleSliderRoot,
         {
           ...attrs,
+          size: props.size,
           disabled: props.disabled,
           readOnly: props.readOnly,
           step: props.step,

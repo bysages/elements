@@ -67,6 +67,7 @@ const ProgressFacade = defineComponent({
         ProgressRoot,
         {
           ...attrs,
+          size: props.size,
           "data-variant": props.variant,
           defaultValue: props.defaultValue,
           modelValue: props.modelValue,

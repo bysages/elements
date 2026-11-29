@@ -107,6 +107,7 @@ const TabsFacade = defineComponent({
         TabsRoot,
         {
           ...attrs,
+          size: props.size,
           variant: props.variant,
           orientation: props.orientation,
           defaultValue: props.defaultValue,

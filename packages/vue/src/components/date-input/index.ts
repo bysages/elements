@@ -63,6 +63,7 @@ const DateInputFacade = defineComponent({
         DateInputRoot,
         {
           ...attrs,
+          size: props.size,
           defaultValue: toDateInputValue(props.defaultValue),
           disabled: props.disabled,
           invalid: props.invalid,

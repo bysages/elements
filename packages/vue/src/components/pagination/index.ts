@@ -95,6 +95,7 @@ const PaginationFacade = defineComponent({
         PaginationRoot,
         {
           ...attrs,
+          size: props.size,
           "aria-label": props.label,
           count: props.count,
           defaultPage: props.defaultValue,

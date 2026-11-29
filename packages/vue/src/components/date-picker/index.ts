@@ -95,6 +95,7 @@ const DatePickerFacade = defineComponent({
         DatePickerRoot,
         {
           ...attrs,
+          size: props.size,
           defaultValue: toDatePickerValue(props.defaultValue),
           disabled: props.disabled,
           invalid: props.invalid,

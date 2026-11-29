@@ -50,6 +50,7 @@ const CheckboxFacade = defineComponent({
         CheckboxRoot,
         {
           ...attrs,
+          size: props.size,
           disabled: props.disabled,
           invalid: props.invalid,
           readOnly: props.readOnly,

@@ -48,6 +48,7 @@ const RatingGroupFacade = defineComponent({
         RatingGroupRoot,
         {
           ...attrs,
+          size: props.size,
           count: props.count,
           disabled: props.disabled,
           readOnly: props.readOnly,

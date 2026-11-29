@@ -82,6 +82,7 @@ const StepsFacade = defineComponent({
         StepsRoot,
         {
           ...attrs,
+          size: props.size,
           count: props.items.length,
           linear: props.linear,
           orientation: props.orientation,

@@ -47,6 +47,7 @@ const ClipboardFacade = defineComponent({
         ClipboardRoot,
         {
           ...attrs,
+          size: props.size,
           defaultValue: props.defaultValue,
           modelValue: props.modelValue,
           disabled: props.disabled,

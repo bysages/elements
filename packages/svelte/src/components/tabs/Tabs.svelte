@@ -59,7 +59,7 @@ const close = (item: TabsItem) => onClose?.(item);
 on the anatomy. `contentless` renders only the strip for session tabs,
 while `closable` adds an accessible sibling close control — never a
 button nested inside a button. -->
-<TabsRoot bind:value {defaultValue} {size} data-variant={variant} {orientation} {...rest}>
+<TabsRoot bind:value {defaultValue} {size} {variant} {orientation} {...rest}>
   <ArkTabs.List data-scrollable={scrollable ? "" : undefined}>
     {#each items as item (item.value)}
       {@const itemClosable = item.closable ?? closable}
