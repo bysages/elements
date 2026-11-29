@@ -166,14 +166,14 @@ export const Nested = {
         h(Menu.Item, { value: "new" }, () => "New file"),
         h(Menu.Separator),
         h(Menu.Root, () => [
-          h(Menu.TriggerItem, () => ["Share", h(Menu.Indicator, () => chevronDown())]),
+          h(Menu.TriggerItem, () => "Share"),
           positioner([
             h(Menu.Item, { value: "email" }, () => "Email"),
             h(Menu.Item, { value: "message" }, () => "Message"),
           ]),
         ]),
         h(Menu.Root, () => [
-          h(Menu.TriggerItem, () => ["Export", h(Menu.Indicator, () => chevronDown())]),
+          h(Menu.TriggerItem, () => "Export"),
           positioner([
             h(Menu.Item, { value: "pdf" }, () => "PDF"),
             h(Menu.Item, { value: "png" }, () => "PNG"),

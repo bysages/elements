@@ -13,7 +13,6 @@ export const tableCss = /* css */ `
   border: var(--bs-hairline) solid var(--bs-color-border);
   border-radius: var(--bs-radius-lg);
   background: var(--bs-color-surface-2);
-  overflow: clip;
 }
 
 /* The scroll viewport: headers, body, and a fixed footer all stick to
@@ -24,6 +23,17 @@ export const tableCss = /* css */ `
 [data-scope="table"][data-part="viewport"] {
   overflow: auto;
   overscroll-behavior-x: contain;
+}
+
+[data-scope="table"][data-part="viewport"]:first-child {
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+[data-scope="table"][data-part="viewport"]:last-child,
+[data-scope="table"][data-part="pagination"] {
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
 }
 
 /* The filter toolbar rests above the scroll, one hairline down. */
@@ -112,11 +122,11 @@ export const tableCss = /* css */ `
 }
 
 [data-scope="table"][data-part="header-cell"][data-sort="asc"]::after {
-  content: "▲";
+  content: "▲" / "";
 }
 
 [data-scope="table"][data-part="header-cell"][data-sort="desc"]::after {
-  content: "▼";
+  content: "▼" / "";
 }
 /* Sorting is a real control inside the semantic column header. The
    button owns focus and activation while aria-sort stays one level up. */

@@ -33,6 +33,8 @@ export const listboxCss =
 ` +
   inputStateCss("listbox") +
   /* css */ `[data-scope="listbox"][data-part="content"] {
+  /* Inline lists must sit below an adjacent open popup. */
+  z-index: auto;
   display: flex;
   flex-direction: column;
   gap: var(--bs-gap-xs);

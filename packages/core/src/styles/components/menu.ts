@@ -174,7 +174,7 @@ export const menuCss =
 
 /* A trigger item opens a submenu, so it points the way out. */
 [data-scope="menu"][data-part="trigger-item"]::after {
-  content: "›";
+  content: "›" / "";
   margin-inline-start: auto;
   color: var(--bs-color-text-tertiary);
 }

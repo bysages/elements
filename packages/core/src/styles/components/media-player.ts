@@ -5,7 +5,6 @@ export const mediaPlayerCss = /* css */ `
   flex-direction: column;
   max-inline-size: 100%;
   min-inline-size: 0;
-  overflow: clip;
   border: var(--bs-hairline) solid var(--bs-color-border);
   border-radius: var(--bs-radius-lg);
   background: var(--bs-color-surface-1);
@@ -18,6 +17,8 @@ export const mediaPlayerCss = /* css */ `
 
 [data-scope="media-player"][data-part="stage"] {
   display: grid;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
   min-inline-size: 0;
   background: var(--bs-color-surface-0);
 }
@@ -33,6 +34,7 @@ export const mediaPlayerCss = /* css */ `
 }
 
 [data-scope="media-player"][data-kind="video"] [data-part="media"] {
+  border-radius: inherit;
   aspect-ratio: 16 / 9;
   block-size: auto;
   max-inline-size: 100%;
@@ -46,8 +48,14 @@ export const mediaPlayerCss = /* css */ `
   gap: var(--bs-gap-sm);
   min-inline-size: 0;
   padding: var(--bs-padding-sm) var(--bs-padding-md);
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
   border-block-start: var(--bs-hairline) solid var(--bs-color-border);
   background: var(--bs-color-surface-1);
+}
+
+[data-scope="media-player"][data-kind="audio"] [data-part="controls"] {
+  border-radius: inherit;
 }
 
 [data-scope="media-player"][data-part="play-button"],

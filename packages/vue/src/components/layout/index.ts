@@ -225,7 +225,7 @@ function region(name: string, tag: string) {
         const children = () => ctx.slots.default?.();
         return splitPanel.value
           ? h(ArkSplitter.Panel as never, { id: "flow", asChild: true } as never, () =>
-              h(tag, attrs, children),
+              h(tag, { ...attrs, style: [{ overflow: "visible" }, ctx.attrs.style] }, children),
             )
           : h(tag, attrs, children);
       };
@@ -353,6 +353,8 @@ const Sider = defineComponent({
           {
             ...attrs,
             style: [
+              // A splitter panel supplies inline clipping. Only its scrollable children own overflow.
+              props.resizable && layout ? { overflow: "visible" } : undefined,
               style as CSSProperties,
               {
                 "--bs-layout-sider-width": collapsed.value ? props.collapsedWidth : width.value,

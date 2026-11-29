@@ -145,10 +145,7 @@ export const Nested = {
           <Menu.Item value="new">New file</Menu.Item>
           <Menu.Separator />
           <Menu.Root>
-            <Menu.TriggerItem>
-              Share
-              <Menu.Indicator>{chevronDown()}</Menu.Indicator>
-            </Menu.TriggerItem>
+            <Menu.TriggerItem>Share</Menu.TriggerItem>
             {positioner(
               <>
                 <Menu.Item value="email">Email</Menu.Item>
@@ -157,10 +154,7 @@ export const Nested = {
             )}
           </Menu.Root>
           <Menu.Root>
-            <Menu.TriggerItem>
-              Export
-              <Menu.Indicator>{chevronDown()}</Menu.Indicator>
-            </Menu.TriggerItem>
+            <Menu.TriggerItem>Export</Menu.TriggerItem>
             {positioner(
               <>
                 <Menu.Item value="pdf">PDF</Menu.Item>

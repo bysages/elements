@@ -317,7 +317,7 @@ onBeforeUnmount(scriptAbort);
         v-model:collapsed="railCollapsed"
         width="17rem"
         collapsed-width="4.5rem"
-        class="ai-rail overflow-visible! @max-[60rem]:hidden!"
+        class="ai-rail @max-[60rem]:hidden!"
         :aria-label="text.history"
       >
         <template #default="{ collapsed }">

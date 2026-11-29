@@ -72,7 +72,6 @@ export const layoutCss = /* css */ `
     var(--bs-layout-sider-width, 16rem),
     var(--bs-layout-sider-max, 24rem)
   );
-  overflow: hidden;
   background: color-mix(in oklab, var(--bs-color-surface-0) 60%, var(--bs-color-surface-inset));
   border-inline-end: var(--bs-hairline) solid var(--bs-color-border);
   /* When Ark sizes the rail, flex-basis 0px outranks inline-size and the
@@ -101,7 +100,7 @@ export const layoutCss = /* css */ `
 /* Ark's panels are logical members of the split, but this skeleton still
    lays them out in semantic grid areas. Undo only the flex assumptions
    that would offset the rail or clip the flow. */
-[data-scope="layout"] [data-scope="splitter"][data-part="panel"] {
+[data-scope="layout"]:is([data-part="sider"], [data-part="content"]) > [data-scope="splitter"][data-part="panel"] {
   display: block;
   block-size: 100%;
   overflow: visible !important;
