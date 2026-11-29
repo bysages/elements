@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { Button } from "@bysages/vue";
 import type { WorkflowCanvas, WorkflowGraph } from "@bysages/workflow";
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import type { WorkflowCanvasOptions } from "@bysages/workflow";
+import { WorkflowCanvas as Canvas } from "@bysages/workflow/vue";
+import { computed, ref } from "vue";
 
 // Three nodes on paper. Ports carry the direction the protocol validates
 // against: connections run out → in, ins take the top (or left), outs
@@ -47,38 +49,24 @@ const fixture = (): WorkflowGraph => ({
   ],
 });
 
-const host = ref<HTMLElement | null>(null);
+const source = fixture();
 const mapHost = ref<HTMLElement | null>(null);
 const zoom = ref(100);
 let canvas: WorkflowCanvas | null = null;
-let disposed = false;
-
-// X6 is browser-only, so the engine is pulled in from the client only —
-// a static import here would drag it into the server module graph.
-onMounted(async () => {
-  if (!host.value) return;
-  const { createWorkflowCanvas, createWorkflowStore } = await import("@bysages/workflow");
-  // The chunk load may outlive the visit — never mount onto a departed host.
-  if (disposed || !host.value) return;
-  canvas = createWorkflowCanvas(host.value, createWorkflowStore(fixture()), {
-    // The host mounts its own content into each card — a plain label
-    // here; any component works through this one hook.
-    renderNode: (card, node) => {
-      const label = document.createElement("span");
-      label.textContent = String(node.data.label ?? node.id);
-      card.append(label);
-    },
-    minimap: { container: mapHost.value! },
+const options = computed<WorkflowCanvasOptions>(() => ({
+  renderNode: (card, node) => {
+    const label = document.createElement("span");
+    label.textContent = String(node.data.label ?? node.id);
+    card.append(label);
+  },
+  minimap: mapHost.value ? { container: mapHost.value } : undefined,
+}));
+function ready(instance: WorkflowCanvas) {
+  canvas = instance;
+  instance.graph.on("scale", () => {
+    zoom.value = Math.round(instance.graph.zoom() * 100);
   });
-  canvas.graph.on("scale", () => {
-    zoom.value = Math.round(canvas.graph.zoom() * 100);
-  });
-});
-
-onBeforeUnmount(() => {
-  disposed = true;
-  canvas?.destroy();
-});
+}
 
 const zoomTo = (factor: number) => canvas?.zoomBy(factor);
 const fit = () => canvas?.fitView();
@@ -86,7 +74,7 @@ const fit = () => canvas?.fitView();
 
 <template>
   <div class="relative w-full h-144">
-    <div ref="host" class="absolute inset-0"></div>
+    <Canvas :source="source" :options="options" class="absolute inset-0" @ready="ready" />
     <div
       class="absolute bottom-3 start-3 flex items-center gap-1 rounded-md border border-border bg-surface-2 p-1 shadow-xs"
     >
