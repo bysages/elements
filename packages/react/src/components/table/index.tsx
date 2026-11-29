@@ -935,7 +935,7 @@ function DataTableImpl(rawProps: DataTableProps) {
                 <ArkSelect.Indicator>{chevronDownIcon}</ArkSelect.Indicator>
               </ArkSelect.Trigger>
             </ArkSelect.Control>
-            <ArkSelect.Positioner portal>
+            <ArkSelect.Positioner>
               <ArkSelect.Content>
                 {sizeItems.items.map((item) => (
                   <ArkSelect.Item key={item.value} item={item}>

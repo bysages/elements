@@ -1223,7 +1223,7 @@ const DataTableFacade = defineComponent({
                     ],
                   ),
                 ),
-                h(ArkSelect.Positioner as never, { portal: true }, () =>
+                h(ArkSelect.Positioner as never, null, () =>
                   h(ArkSelect.Content as never, () =>
                     sizeItems.map((item) =>
                       h(

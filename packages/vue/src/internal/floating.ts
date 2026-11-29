@@ -1,6 +1,8 @@
 import {
   defineComponent,
   h,
+  onMounted,
+  ref,
   Teleport,
   type Component,
   type DefineComponent,
@@ -26,6 +28,10 @@ export const FloatingPortal = defineComponent({
     portal: { type: [Boolean, String] as PropType<FloatingPortalTarget>, default: undefined },
   },
   setup(props, ctx: SetupContext<{ default?: () => any }, SlotsType<{ default?: () => any }>>) {
+    const mounted = ref(false);
+    onMounted(() => {
+      mounted.value = true;
+    });
     return () => {
       const content = () => ctx.slots.default?.();
       if (props.portal === undefined || props.portal === false) return content();
@@ -36,7 +42,7 @@ export const FloatingPortal = defineComponent({
         Teleport,
         {
           to: props.portal === true ? "body" : props.portal,
-          disabled: typeof document === "undefined",
+          disabled: !mounted.value,
         },
         content,
       );

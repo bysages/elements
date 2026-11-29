@@ -728,7 +728,7 @@ function cellStyle(column: TColumn, span: number) {
               </ArkSelect.Indicator>
             </ArkSelect.Trigger>
           </ArkSelect.Control>
-          <ArkSelect.Positioner portal>
+          <ArkSelect.Positioner>
             <ArkSelect.Content>
               {#each sizeItems.items as item (item.value)}
                 <ArkSelect.Item item={item} value={item.value}>

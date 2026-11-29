@@ -947,7 +947,7 @@ export const DataTable = withSelfRoot(function DataTable(props: DataTableProps) 
                   <ArkSelect.Indicator>{chevronDownIcon()}</ArkSelect.Indicator>
                 </ArkSelect.Trigger>
               </ArkSelect.Control>
-              <ArkSelect.Positioner portal>
+              <ArkSelect.Positioner>
                 <ArkSelect.Content>
                   <For
                     each={(props.pageSizeOptions ?? [10, 20, 50]).map((size) => ({
