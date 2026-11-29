@@ -1,4 +1,5 @@
 import { queryCollection } from "@nuxt/content/server";
+import type { H3Event } from "h3";
 
 import { getAvailableLocales, getCollectionsToQuery, isNavigationPath } from "../../utils/content";
 
@@ -7,7 +8,7 @@ type Page = Record<string, unknown> & { path?: string; meta?: Record<string, unk
 /** Every content page, for `@nuxtjs/sitemap` — content collections are
  * invisible to the module's app-source scan. A page opting out with
  * `sitemap: false` in its frontmatter stays out. */
-export default defineSitemapEventHandler(async (event) => {
+export default defineSitemapEventHandler(async (event: H3Event) => {
   const availableLocales = getAvailableLocales(event);
   const collections = getCollectionsToQuery(undefined, availableLocales);
 

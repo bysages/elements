@@ -3,8 +3,7 @@ import { createError } from "h3";
 import { useEvent } from "nitropack/runtime";
 import { z } from "zod";
 
-import { getAgentDocument } from "#agent-discovery";
-
+import { getAgentDocument } from "../../utils/agent-discovery";
 import { isNavigationPath } from "../../utils/content";
 
 export default defineMcpTool({

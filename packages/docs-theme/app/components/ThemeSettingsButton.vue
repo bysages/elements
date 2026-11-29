@@ -103,7 +103,7 @@ function setScene(scene: ThemeScene) {
             class="bs-docs-theme-scene-grid"
             orientation="horizontal"
             :model-value="theme.scene"
-            @update:model-value="(v) => setScene(v as ThemeScene)"
+            @update:model-value="(v: ThemeScene) => setScene(v)"
           >
             <RadioGroup.Item
               v-for="s in scenes"
@@ -132,7 +132,7 @@ function setScene(scene: ThemeScene) {
             class="bs-docs-theme-swatch-row"
             orientation="horizontal"
             :model-value="theme.accent"
-            @update:model-value="(v) => set({ accent: v as ThemeAccent })"
+            @update:model-value="(v: ThemeAccent) => set({ accent: v })"
           >
             <RadioGroup.Item
               v-for="a in accents"
@@ -161,7 +161,7 @@ function setScene(scene: ThemeScene) {
             size="sm"
             :items="densityItems"
             :model-value="theme.density"
-            @update:model-value="(v) => set({ density: v as ThemeDensity })"
+            @update:model-value="(v: ThemeDensity) => set({ density: v })"
           />
         </section>
       </Popover.Content>

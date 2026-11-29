@@ -156,7 +156,7 @@ const config = {
         },
       };
     },
-  } as NuxtConfig["hooks"],
+  } as unknown as NuxtConfig["hooks"],
 
   // Agents discover the site by domain: the platform's URL variable (or
   // an explicit NUXT_SITE_URL) feeds everything — sitemap, robots,

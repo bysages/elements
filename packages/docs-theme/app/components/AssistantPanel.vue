@@ -3,6 +3,8 @@ import { useChat } from "@ai-sdk/vue";
 import { Ai, Button, Dialog } from "@bysages/vue";
 import { DefaultChatTransport, type ToolUIPart } from "ai";
 
+import { highlightFence } from "../../utils/highlight";
+
 const {
   Conversation,
   Message,
@@ -75,9 +77,7 @@ function format(value: unknown): string {
   return typeof value === "string" ? value : JSON.stringify(value, null, 2);
 }
 
-/* highlightFence arrives by Nuxt auto-import from the theme's `utils/` —
-   a relative import here would break for a site that overrides this
-   component. The starter questions live in the locale files, read with
+/* The starter questions live in the locale files, read with
    `tm` since they are an array — and each element is a compiled message
    value, so `rt` resolves it back to the string before it reaches a
    component prop. */
