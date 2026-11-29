@@ -36,6 +36,8 @@ export const Attachment = withSelfRoot(
   defineComponent({
     name: "AiAttachment",
     props: {
+      /** Show the remove button for editable attachments. */
+      removable: { type: Boolean, default: true },
       /** The file's name — it picks the glyph by extension. */
       name: { type: String, required: true },
       /** The file's size in bytes, when known — rendered human. */
@@ -65,19 +67,21 @@ export const Attachment = withSelfRoot(
             isImage(props.name) ? imageIcon() : fileIcon(),
             h("span", props.name),
             props.size !== undefined ? h("span", humanSize(props.size)) : null,
-            h(
-              Button,
-              {
-                variant: "ghost",
-                square: true,
-                size: "sm",
-                "aria-label":
-                  consumerLabel ??
-                  formatMessage(messages.value.ai.removeAttachment, { name: props.name }),
-                onClick: () => emit("remove"),
-              },
-              () => [removeIcon()],
-            ),
+            props.removable
+              ? h(
+                  Button,
+                  {
+                    variant: "ghost",
+                    square: true,
+                    size: "sm",
+                    "aria-label":
+                      consumerLabel ??
+                      formatMessage(messages.value.ai.removeAttachment, { name: props.name }),
+                    onClick: () => emit("remove"),
+                  },
+                  () => [removeIcon()],
+                )
+              : null,
           ],
         );
     },

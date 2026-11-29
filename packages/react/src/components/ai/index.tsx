@@ -1,4 +1,4 @@
-import { createConversationFollower } from "@bysages/core";
+import { createConversationFollower, resolveConversationScrollOwner } from "@bysages/core";
 import { injectComponentStyle } from "@bysages/core/styling";
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes } from "react";
 
@@ -131,13 +131,19 @@ export function AiJumpToLatest({
   const [visible, setVisible] = useState(false);
 
   const measure = useCallback(() => {
-    const log = ref.current?.closest<HTMLElement>('[data-scope="ai"][data-part="conversation"]');
+    const transcript = ref.current?.closest<HTMLElement>(
+      '[data-scope="ai"][data-part="conversation"]',
+    );
+    const log = transcript && resolveConversationScrollOwner(transcript);
     if (!log) return;
     setVisible(log.scrollHeight - log.scrollTop - log.clientHeight > threshold);
   }, [threshold]);
 
   useEffect(() => {
-    const log = ref.current?.closest<HTMLElement>('[data-scope="ai"][data-part="conversation"]');
+    const transcript = ref.current?.closest<HTMLElement>(
+      '[data-scope="ai"][data-part="conversation"]',
+    );
+    const log = transcript && resolveConversationScrollOwner(transcript);
     if (!log) return;
     log.addEventListener("scroll", measure, { passive: true });
     measure();
@@ -145,7 +151,10 @@ export function AiJumpToLatest({
   }, [measure]);
 
   const jump = useCallback(() => {
-    const log = ref.current?.closest<HTMLElement>('[data-scope="ai"][data-part="conversation"]');
+    const transcript = ref.current?.closest<HTMLElement>(
+      '[data-scope="ai"][data-part="conversation"]',
+    );
+    const log = transcript && resolveConversationScrollOwner(transcript);
     if (log) log.scrollTop = log.scrollHeight;
     onJump?.();
   }, [onJump]);

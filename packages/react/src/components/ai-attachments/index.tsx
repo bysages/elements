@@ -35,10 +35,18 @@ export interface AttachmentProps extends HTMLAttributes<HTMLSpanElement> {
   size?: number;
   /** The upload's state on the wire. */
   status?: "uploading" | "ready" | "error";
+  removable?: boolean;
   onRemove?: () => void;
 }
 
-function AttachmentImpl({ name, size, status = "ready", onRemove, ...rest }: AttachmentProps) {
+function AttachmentImpl({
+  name,
+  size,
+  status = "ready",
+  removable = true,
+  onRemove,
+  ...rest
+}: AttachmentProps) {
   injectComponentStyle("ai");
   const messages = useComponentMessages();
   return (
@@ -46,14 +54,16 @@ function AttachmentImpl({ name, size, status = "ready", onRemove, ...rest }: Att
       {isImage(name) ? imageIcon : fileIcon}
       <span>{name}</span>
       {size !== undefined ? <span>{humanSize(size)}</span> : null}
-      <button
-        type="button"
-        data-remove=""
-        aria-label={formatMessage(messages.ai.removeAttachment, { name })}
-        onClick={() => onRemove?.()}
-      >
-        {removeIcon}
-      </button>
+      {removable && (
+        <button
+          type="button"
+          data-remove=""
+          aria-label={formatMessage(messages.ai.removeAttachment, { name })}
+          onClick={() => onRemove?.()}
+        >
+          {removeIcon}
+        </button>
+      )}
     </span>
   );
 }

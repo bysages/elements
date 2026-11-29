@@ -23,7 +23,7 @@ const humanSize = (bytes: number): string => {
   return `${value.toFixed(1)} ${units[unit]}`;
 };
 
-let { name, size, status = "ready", onRemove, "aria-label": label, ...rest }: AttachmentProps =
+let { name, size, status = "ready", removable = true, onRemove, "aria-label": label, ...rest }: AttachmentProps =
   $props();
 const messages = useComponentMessages();
 const removeLabel = $derived(label ?? formatMessage(messages().ai.removeAttachment, { name }));
@@ -39,8 +39,10 @@ dashed ghost, error as danger ink. -->
   {#if size !== undefined}
     <span>{humanSize(size)}</span>
   {/if}
-  <button type="button" data-remove aria-label={removeLabel} onclick={() => onRemove?.()}>
-    <InternalIcon name="x" size="sm" />
-  </button>
+  {#if removable}
+    <button type="button" data-remove aria-label={removeLabel} onclick={() => onRemove?.()}>
+      <InternalIcon name="x" size="sm" />
+    </button>
+  {/if}
 </span>
 

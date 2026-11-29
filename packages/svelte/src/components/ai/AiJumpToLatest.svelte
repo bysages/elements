@@ -1,4 +1,5 @@
 <script lang="ts">
+import { resolveConversationScrollOwner } from "@bysages/core";
 import { injectComponentStyle } from "@bysages/core/styling";
 
 import { useComponentMessages } from "../config-provider/messages";
@@ -16,9 +17,10 @@ let visible = $state(false);
 $effect(() => {
   const button = buttonEl;
   if (!button) return;
-  const conversation = button.closest<HTMLElement>(
+  const transcript = button.closest<HTMLElement>(
     '[data-scope="ai"][data-part="conversation"]',
   );
+  const conversation = transcript && resolveConversationScrollOwner(transcript);
   const measure = () => {
     if (!conversation) return;
     visible =
@@ -31,9 +33,10 @@ $effect(() => {
 });
 
 const jump = () => {
-  const conversation = buttonEl?.closest<HTMLElement>(
+  const transcript = buttonEl?.closest<HTMLElement>(
     '[data-scope="ai"][data-part="conversation"]',
   );
+  const conversation = transcript && resolveConversationScrollOwner(transcript);
   if (conversation) conversation.scrollTop = conversation.scrollHeight;
   onjump?.();
 };

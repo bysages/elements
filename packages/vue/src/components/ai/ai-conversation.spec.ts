@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from "vite-plus/test";
-import { createApp, h } from "vue";
+import { createApp, h, ref, nextTick } from "vue";
 
 import { AiConversation, AiJumpToLatest } from "./index";
 
@@ -76,8 +76,9 @@ describe("AiConversation autoScroll", () => {
       },
     });
     container.append(lane);
+    const enabled = ref(true);
     const app = createApp({
-      render: () => h(AiConversation as never, { autoScroll: true }, () => "Ink"),
+      render: () => h(AiConversation as never, { autoScroll: enabled.value }, () => "Ink"),
     });
     app.mount(lane);
     const node = lane.querySelector<HTMLElement>('[data-part="conversation"]');
@@ -89,6 +90,15 @@ describe("AiConversation autoScroll", () => {
 
     await grow();
     expect(positions.at(-1)).toBe(300);
+    enabled.value = false;
+    await nextTick();
+    lane.scrollTop = 200;
+    await grow();
+    expect(lane.scrollTop).toBe(200);
+    enabled.value = true;
+    await nextTick();
+    await grow();
+    expect(lane.scrollTop).toBe(300);
     app.unmount();
   });
 

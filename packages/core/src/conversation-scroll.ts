@@ -14,13 +14,25 @@ export interface ConversationFollowerOptions {
   cooldown?: number;
 }
 
+export function resolveConversationScrollOwner(node: HTMLElement): HTMLElement {
+  const scrolls = (element: HTMLElement) => {
+    const overflow = getComputedStyle(element).overflowY;
+    return overflow === "auto" || overflow === "scroll";
+  };
+  if (scrolls(node)) return node;
+  let outer = node.parentElement;
+  while (outer && !scrolls(outer)) outer = outer.parentElement;
+  return outer ?? node;
+}
+
 /** Attach bottom-pinned auto-follow to a scrollable log. Returns cleanup. */
 export function createConversationFollower(
-  node: HTMLElement,
+  transcript: HTMLElement,
   { threshold = 96, cooldown = 150 }: ConversationFollowerOptions = {},
 ): () => void {
+  const node = resolveConversationScrollOwner(transcript);
   let pinned = true;
-  let lastUserGestureAt = 0;
+  let lastUserGestureAt = -Infinity;
 
   const markGesture = () => {
     lastUserGestureAt = performance.now();
@@ -43,7 +55,7 @@ export function createConversationFollower(
   };
 
   const observer = new MutationObserver(follow);
-  observer.observe(node, { childList: true, subtree: true, characterData: true });
+  observer.observe(transcript, { childList: true, subtree: true, characterData: true });
   node.addEventListener("scroll", handleScroll, { passive: true });
   node.addEventListener("wheel", markGesture, { passive: true });
   node.addEventListener("touchmove", markGesture, { passive: true });

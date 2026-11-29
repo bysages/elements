@@ -1,5 +1,5 @@
 import type { ComponentMessages } from "@bysages/core";
-import { createConversationFollower } from "@bysages/core";
+import { createConversationFollower, resolveConversationScrollOwner } from "@bysages/core";
 import { injectComponentStyle } from "@bysages/core/styling";
 import { createEffect, createSignal, on, onCleanup, onMount, splitProps } from "solid-js";
 import type { JSX } from "solid-js";
@@ -149,7 +149,8 @@ export const AiJumpToLatest = function AiJumpToLatest(props: AiJumpToLatestProps
   };
 
   onMount(() => {
-    log = button?.closest<HTMLElement>('[data-scope="ai"][data-part="conversation"]') ?? null;
+    const transcript = button?.closest<HTMLElement>('[data-scope="ai"][data-part="conversation"]');
+    log = transcript && resolveConversationScrollOwner(transcript);
     log?.addEventListener("scroll", measure, { passive: true });
     measure();
     onCleanup(() => log?.removeEventListener("scroll", measure));

@@ -46,6 +46,7 @@ export interface AttachmentProps extends JSX.HTMLAttributes<HTMLSpanElement> {
   size?: number;
   /** The upload's state on the wire. */
   status?: AttachmentStatus;
+  removable?: boolean;
   onRemove?: () => void;
 }
 
@@ -54,21 +55,23 @@ export interface AttachmentProps extends JSX.HTMLAttributes<HTMLSpanElement> {
  * a dashed ghost, error as danger ink. */
 export const Attachment = withSelfRoot(function Attachment(props: AttachmentProps) {
   injectComponentStyle("ai");
-  const [own, rest] = splitProps(props, ["name", "size", "status", "onRemove"]);
+  const [own, rest] = splitProps(props, ["name", "size", "status", "removable", "onRemove"]);
   const messages = useComponentMessages();
   return (
     <span {...rest} data-scope="ai" data-part="attachment" data-status={own.status ?? "ready"}>
       {isImage(own.name) ? imageIcon() : fileIcon()}
       <span>{own.name}</span>
       {own.size !== undefined ? <span>{humanSize(own.size)}</span> : null}
-      <button
-        type="button"
-        data-remove=""
-        aria-label={formatComponentMessage(messages().ai.removeAttachment, { name: own.name })}
-        onClick={() => own.onRemove?.()}
-      >
-        {removeIcon()}
-      </button>
+      {own.removable !== false && (
+        <button
+          type="button"
+          data-remove=""
+          aria-label={formatComponentMessage(messages().ai.removeAttachment, { name: own.name })}
+          onClick={() => own.onRemove?.()}
+        >
+          {removeIcon()}
+        </button>
+      )}
     </span>
   );
 });

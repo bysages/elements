@@ -11,6 +11,7 @@ export interface AttachmentProps extends HTMLAttributes<HTMLSpanElement> {
   size?: number;
   status?: AttachmentStatus;
   /** Taken when the reader takes the attachment back off. */
+  removable?: boolean;
   onRemove?: () => void;
 }
 

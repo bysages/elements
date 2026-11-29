@@ -38,8 +38,8 @@ function mountConversation(autoScroll = true) {
 }
 
 async function grow() {
-  await new Promise((resolve) => setTimeout(resolve, 0));
   document.querySelector<HTMLElement>('[data-part="conversation"]')?.append(" more");
+  await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 describe("AiConversation autoScroll", () => {
@@ -66,7 +66,7 @@ describe("AiConversation autoScroll", () => {
     node.dispatchEvent(new Event("scroll"));
     node.scrollTop = 201;
     node.dispatchEvent(new Event("scroll"));
-    await new Promise((resolve) => setTimeout(resolve, 160));
+    await new Promise((resolve) => setTimeout(resolve, 200));
     await grow();
 
     expect(positions.at(-1)).toBe(300);
