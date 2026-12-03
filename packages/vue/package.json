@@ -64,11 +64,11 @@
   "devDependencies": {
     "@json-render/core": "0.21.4",
     "@json-render/vue": "0.21.4",
-    "@storybook/addon-a11y": "10.6.5",
-    "@storybook/addon-docs": "10.6.5",
-    "@storybook/vue3-vite": "10.6.5",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/vue3-vite": "11.0.2",
     "ai": "7.0.159",
-    "storybook": "10.6.5",
+    "storybook": "11.0.2",
     "vue": "3.5.44",
     "zod": "4.6.7"
   },
