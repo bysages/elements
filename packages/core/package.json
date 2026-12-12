@@ -60,11 +60,11 @@
   "dependencies": {
     "@bysages/icons": "workspace:*",
     "@bysages/tokens": "workspace:*",
-    "@tanstack/markdown": "1.0.0",
+    "@tanstack/markdown": "1.2.1",
     "pele": "1.13.0"
   },
   "devDependencies": {
-    "@vitest/browser-playwright": "5.0.5",
-    "playwright": "1.65.1"
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.0"
   }
 }
